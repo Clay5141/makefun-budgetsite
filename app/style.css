@@ -1,0 +1,134 @@
+/* Maple House — warm, calm money palette: deep green, cream, soft gold. */
+:root {
+  --green: #14532d;
+  --green-2: #1e7a46;
+  --green-soft: #e7f2e9;
+  --gold: #c98a1b;
+  --cream: #fbf7ef;
+  --ink: #1d2b22;
+  --muted: #5d6b60;
+  --line: #dfe6dc;
+  --card: #ffffff;
+  --red: #b3261e;
+  --red-soft: #fbe9e7;
+  --amber-soft: #fdf3d7;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+}
+h1, h2, h3, .num, button, input, select, textarea { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.35rem; margin: 0 0 0.4rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+p { margin: 0.3rem 0 0.8rem; }
+.topbar {
+  background: var(--green);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; gap: 0.75rem; align-items: center; }
+.brand-mark {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--gold); color: #fff;
+  display: grid; place-items: center;
+  font-size: 1.6rem; font-weight: 700;
+}
+.tagline { margin: 0; opacity: 0.85; font-size: 0.9rem; }
+.month-nav { display: flex; align-items: center; gap: 0.6rem; }
+.month-nav button {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: transparent; color: #fff; font-size: 1.4rem;
+  cursor: pointer; line-height: 1;
+}
+.month-nav button:hover { background: rgba(255,255,255,0.15); }
+.month-nav strong { min-width: 150px; text-align: center; font-size: 1.05rem; }
+.mainnav {
+  display: flex; flex-wrap: wrap; gap: 0.25rem;
+  background: #fff; border-bottom: 1px solid var(--line);
+  padding: 0.4rem 1rem; position: sticky; top: 0; z-index: 5;
+}
+.mainnav a {
+  padding: 0.55rem 0.9rem; border-radius: 999px;
+  color: var(--green); text-decoration: none; font-weight: 600;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.95rem;
+}
+.mainnav a:hover { background: var(--green-soft); }
+.mainnav a.active { background: var(--green); color: #fff; }
+main { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.grid { display: grid; gap: 1rem; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  box-shadow: 0 1px 3px rgba(20, 60, 35, 0.08);
+}
+.card.wide { grid-column: 1 / -1; }
+.num { font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.num.small { font-size: 1.35rem; }
+.positive { color: var(--green-2); }
+.negative { color: var(--red); }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.bar-track { background: #e8ede7; border-radius: 999px; height: 12px; overflow: hidden; margin: 0.35rem 0 0.2rem; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--green-2); }
+.bar-fill.over { background: var(--red); }
+.bar-fill.warn { background: var(--gold); }
+.cat-row { display: grid; grid-template-columns: 130px 1fr 110px; gap: 0.6rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid #eef1ec; }
+.cat-row:last-child { border-bottom: 0; }
+.cat-row .amt { text-align: right; font-weight: 600; font-family: "Segoe UI", system-ui, sans-serif; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid #eef1ec; }
+th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td.amt, th.amt { text-align: right; font-weight: 600; }
+.pill {
+  display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600; background: var(--green-soft); color: var(--green);
+}
+.pill.expense { background: var(--red-soft); color: var(--red); }
+.pill.due { background: var(--amber-soft); color: #7a5b00; }
+.pill.paid { background: var(--green-soft); color: var(--green); }
+button, .btn {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--green); color: #fff; border: 0;
+  border-radius: 8px; padding: 0.55rem 1rem; font-size: 0.95rem;
+  cursor: pointer; font-weight: 600;
+}
+button.secondary { background: #eef2ec; color: var(--green); }
+button.danger { background: var(--red); }
+button:disabled { opacity: 0.5; cursor: default; }
+.linklike { background: none; border: 0; color: var(--green-2); text-decoration: underline; padding: 0; font-size: inherit; cursor: pointer; }
+form label { display: block; font-weight: 600; font-size: 0.9rem; margin: 0.6rem 0 0.25rem; }
+form input, form select, form textarea {
+  width: 100%; padding: 0.55rem 0.6rem; border: 1px solid #c9d2c6;
+  border-radius: 8px; font-size: 1rem; background: #fff;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.bill-row, .goal-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px solid #eef1ec; }
+.bill-row:last-child, .goal-row:last-child { border-bottom: 0; }
+.goal-bar { flex: 1 1 100%; }
+canvas.chart { width: 100%; height: 260px; display: block; }
+.tip { background: var(--amber-soft); border-left: 4px solid var(--gold); padding: 0.7rem 0.9rem; border-radius: 8px; }
+.foot { max-width: 1080px; margin: 0 auto; padding: 0 1rem 2rem; color: var(--muted); font-size: 0.9rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-bottom: 0.8rem; }
+.toolbar label { font-weight: 600; font-size: 0.9rem; }
+.toolbar select, .toolbar input { padding: 0.45rem 0.5rem; border: 1px solid #c9d2c6; border-radius: 8px; font-size: 0.95rem; }
+@media (max-width: 720px) {
+  .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .cat-row { grid-template-columns: 96px 1fr 90px; }
+  .form-row { grid-template-columns: 1fr; }
+  .num { font-size: 1.6rem; }
+  .month-nav strong { min-width: 120px; }
+  table { font-size: 0.88rem; }
+}
